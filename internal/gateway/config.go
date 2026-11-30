@@ -111,7 +111,7 @@ type Config struct {
 
 func LoadConfig() (Config, error) {
 	cfg := Config{
-		HTTPAddr:             envString("HTTP_ADDR", ":8080"),
+		HTTPAddr:             envString("GATEWAY_HTTP_ADDR", ":8080"),
 		AdminAddr:            envString("ADMIN_ADDR", ":9090"),
 		Routes:               os.Getenv("ROUTES"),
 		DatabaseDSN:          os.Getenv("DATABASE_DSN"),

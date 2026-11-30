@@ -1,7 +1,7 @@
 # 模块:Gin 网关(gateway)
 
 代码:`internal/gateway/`(实现)+ `cmd/gateway/main.go`(入口)。
-监听:业务端口 `:8080`(`HTTP_ADDR`)、管理端口 `:9090`(`ADMIN_ADDR`)。
+监听:业务端口 `:8080`(`GATEWAY_HTTP_ADDR`)、管理端口 `:9090`(`ADMIN_ADDR`)。
 
 **定位:通用 HTTP 反向代理。** 网关不感知任何具体业务服务,上游完全由 `ROUTES` 环境变量声明。
 

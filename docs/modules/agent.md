@@ -1,7 +1,7 @@
 # 模块:Agent 核心(agent)
 
 代码:`internal/agent/`(核心)+ `cmd/agent/main.go`(服务入口)。
-监听:`:8081`(`HTTP_ADDR`)。
+监听:`:8081`(`AGENT_HTTP_ADDR`)。
 
 ## 职责
 

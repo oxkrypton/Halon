@@ -100,9 +100,9 @@ spec:
             - name: GATEWAY_ADMIN_URL
               value: http://gateway-admin:9090
             - name: OPENAI_BASE_URL
-              value: https://api.openai.com/v1
+              value: https://api.deepseek.com
             - name: OPENAI_MODEL
-              value: gpt-4o-mini
+              value: deepseek-chat
             - name: DATABASE_DSN
               valueFrom:
                 secretKeyRef:

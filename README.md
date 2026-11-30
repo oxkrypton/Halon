@@ -136,7 +136,7 @@ curl -i http://localhost:8080/readyz
 DATABASE_DSN='postgres://halon:halon-local-password@localhost:5432/halon?sslmode=disable' \
 INGEST_TOKEN='halon-local-ingest-token' \
 OPENAI_API_KEY='<你的 OpenAI 兼容 API Key>' \
-OPENAI_MODEL='gpt-4o-mini' \
+OPENAI_MODEL='deepseek-chat' \
 make run-agent
 ```
 
@@ -308,7 +308,7 @@ kubectl rollout restart deployment/agent
 
 | 环境变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `HTTP_ADDR` | `:8080` | 业务 HTTP 监听地址 |
+| `GATEWAY_HTTP_ADDR` | `:8080` | 业务 HTTP 监听地址 |
 | `ADMIN_ADDR` | `:9090` | 管理 HTTP 监听地址 |
 | `ROUTES` | 空 | 路由表,`前缀=上游地址` 逗号分隔,如 `/api/v1/users/=http://user-service:8090,/api/v1/orders/=http://order-service:8092` |
 | `DATABASE_DSN` | 必填 | PostgreSQL 连接串 |
@@ -374,11 +374,11 @@ kubectl rollout restart deployment/agent
 
 | 环境变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `HTTP_ADDR` | `:8081` | 事件接收与报告查询监听地址 |
+| `AGENT_HTTP_ADDR` | `:8081` | 事件接收与报告查询监听地址 |
 | `DATABASE_DSN` | 必填 | PostgreSQL 连接串,与网关共用数据库 |
 | `INGEST_TOKEN` | 必填,至少 12 字符 | webhook 事件接收凭据;兼容期内也可读报告,`jwt` 下仅用于 ingest |
 | `AUTH_MODE` / `AUTH_JWT_PUBLIC_KEYS` / `AUTH_JWT_ISSUER` / `AUTH_REVOKED_JTIS` | `legacy` / 空 / `halon` / 空 | 与网关同名的鉴权配置,见 [auth.md](docs/modules/auth.md) |
-| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | OpenAI 兼容 API 地址 |
+| `OPENAI_BASE_URL` | `https://api.deepseek.com` | OpenAI 兼容 API 地址 |
 | `OPENAI_API_KEY` / `OPENAI_MODEL` | 必填 | 大模型凭据与模型名 |
 | `AGENT_OPERATION_LEVEL` | `readonly` | 工具开放级别:`readonly` / `operator` / `full` |
 | `K8S_NAMESPACES` | `default` | 允许操作的命名空间,逗号分隔,`*` 表示全部 |

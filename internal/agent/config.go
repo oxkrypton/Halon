@@ -45,10 +45,10 @@ type Config struct {
 
 func LoadConfig() (Config, error) {
 	cfg := Config{
-		HTTPAddr:            envString("HTTP_ADDR", ":8081"),
+		HTTPAddr:            envString("AGENT_HTTP_ADDR", ":8081"),
 		DatabaseDSN:         os.Getenv("DATABASE_DSN"),
 		IngestToken:         os.Getenv("INGEST_TOKEN"),
-		OpenAIBaseURL:       envString("OPENAI_BASE_URL", "https://api.openai.com/v1"),
+		OpenAIBaseURL:       envString("OPENAI_BASE_URL", "https://api.deepseek.com"),
 		OpenAIAPIKey:        os.Getenv("OPENAI_API_KEY"),
 		OpenAIModel:         os.Getenv("OPENAI_MODEL"),
 		PrometheusURL:       os.Getenv("PROMETHEUS_URL"),

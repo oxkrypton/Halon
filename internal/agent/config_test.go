@@ -68,3 +68,23 @@ func TestLoadConfigRejectsNonPositiveStoredToolOutput(t *testing.T) {
 		t.Fatal("LoadConfig() succeeded with AGENT_MAX_STORED_TOOL_OUTPUT=0")
 	}
 }
+
+func TestLoadConfigAgentHTTPAddr(t *testing.T) {
+	setRequiredAgentEnv(t)
+	cfg, err := LoadConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.HTTPAddr != ":8081" {
+		t.Fatalf("default HTTPAddr = %q, want :8081", cfg.HTTPAddr)
+	}
+
+	t.Setenv("AGENT_HTTP_ADDR", ":18081")
+	cfg, err = LoadConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.HTTPAddr != ":18081" {
+		t.Fatalf("HTTPAddr = %q, want :18081", cfg.HTTPAddr)
+	}
+}

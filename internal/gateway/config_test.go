@@ -392,3 +392,23 @@ func TestLoadConfigIncidentCoalescing(t *testing.T) {
 		}
 	}
 }
+
+func TestLoadConfigGatewayHTTPAddr(t *testing.T) {
+	setRequiredGatewayEnv(t)
+	cfg, err := LoadConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.HTTPAddr != ":8080" {
+		t.Fatalf("default HTTPAddr = %q, want :8080", cfg.HTTPAddr)
+	}
+
+	t.Setenv("GATEWAY_HTTP_ADDR", ":18080")
+	cfg, err = LoadConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.HTTPAddr != ":18080" {
+		t.Fatalf("HTTPAddr = %q, want :18080", cfg.HTTPAddr)
+	}
+}
