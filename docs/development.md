@@ -19,6 +19,7 @@
 | `make run-gateway` / `make run-agent` / `make run-demo` / `make run-web` | 本地运行(环境变量见各模块文档;`run-web` 启动 Vite 前端) |
 | `make build-web` / `make docker-build-web` / `make deploy-web` | 前端类型检查/构建、构建 `halon/web:dev` 镜像与部署可选控制台清单 |
 | `make docker-build` / `make docker-build-demo` | 构建产品镜像与演示镜像 |
+| `make minikube-up` | 一键在本地 Minikube 拉起全套栈(核心组件 + 演示后端 + 观测栈 + Web 控制台 + JWT 本地登录,配置模板见 `.env.example`) |
 | `make deploy` | `kubectl apply -f deploy/kubernetes/`(适用于任意 K8s 集群) |
 
 ## CI 流水线

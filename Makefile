@@ -8,7 +8,7 @@ DEMO_ORDER_IMAGE := halon/order-service-demo:dev
 GO_BIN := $(shell go env GOPATH)/bin
 export PATH := $(GO_BIN):$(PATH)
 
-.PHONY: test lint run-gateway run-agent run-demo run-web build build-demo build-web docker-build docker-build-demo docker-build-web minikube-start minikube-image deploy deploy-observability deploy-web status clean
+.PHONY: test lint run-gateway run-agent run-demo run-web build build-demo build-web docker-build docker-build-demo docker-build-web minikube-start minikube-image minikube-up deploy deploy-observability deploy-web status clean
 
 test:
 	go test -race ./...
@@ -59,6 +59,10 @@ minikube-start:
 # works too: push the images to your registry and point the manifests at it.
 minikube-image: docker-build docker-build-demo
 	minikube image load $(GATEWAY_IMAGE) $(AGENT_IMAGE) $(DEMO_USER_IMAGE) $(DEMO_ORDER_IMAGE)
+
+# One-command local Minikube full stack (core + demo + observability + web + JWT local login).
+minikube-up:
+	./scripts/minikube-up.sh
 
 deploy:
 	kubectl apply -f deploy/kubernetes/

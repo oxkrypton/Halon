@@ -55,6 +55,7 @@ make build-demo      # 构建演示后端二进制
 make run-gateway / run-agent / run-demo / run-web   # 本地运行(环境变量见各模块文档)
 make build-web / docker-build-web / deploy-web     # Web 控制台构建与部署
 make docker-build    # 构建网关与 Agent 镜像;make docker-build-demo 构建演示镜像
+make minikube-up     # 一键本地 Minikube 启动全套(核心+演示+观测栈+Web+JWT 本地登录,读取 .env)
 make deploy          # kubectl apply -f deploy/kubernetes/(适用于任意 K8s)
 ```
 

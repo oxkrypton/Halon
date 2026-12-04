@@ -9,6 +9,7 @@
 # Environment files
 .env
 .env.*
+!.env.example
 
 # Editor settings
 .idea/

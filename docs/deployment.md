@@ -85,6 +85,8 @@ done
 3. 确认集群默认 StorageClass 可供给 PVC(postgres.yaml);不行则改用 hostPath 或外部数据库;
 4. `kubectl apply`。
 
+> 若在本地使用 Minikube 开发演练,可直接运行 `make minikube-up`(封装在 `scripts/minikube-up.sh`,配置模板见 `.env.example`),一条命令自动完成 Minikube 启动、全量镜像构建载入、Ed25519 密钥与 `halon-secrets`/`halon-auth` 初始化、核心组件 + 演示服务 + 观测栈 + Web 控制台部署,并开启 `AUTH_MODE=jwt` + `AUTH_LOGIN_ENABLED=true` 引导管理员账号。修改 `.env` 中的 `OPENAI_API_KEY` 后可执行 `SKIP_BUILD=1 make minikube-up` 快速热更新。
+
 ### Agent 的 RBAC 权限(agent.yaml)
 
 `pods: get/list/delete`、`pods/log: get`、`events: get/list`、`deployments: get/list/update/patch`、`replicasets: get`。新增需要其他资源的工具时先扩 Role,并在 [modules/agent-tools.md](modules/agent-tools.md) 记录。

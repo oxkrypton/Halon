@@ -259,6 +259,21 @@ make status
 
 ### 使用 Minikube 本地演练(可选)
 
+**一键启动完整本地栈**(推荐,包含 PostgreSQL、Redis、网关、Agent、演示后端、OTel/Tempo/Prometheus/Alertmanager 观测栈与 Web 控制台,并自动生成 Ed25519 JWT 密钥与开启 `AUTH_MODE=jwt` + `AUTH_LOGIN_ENABLED=true` 本地账号登录):
+
+```bash
+cp .env.example .env       # 填入你的 OPENAI_API_KEY(也可以先不填,后续再补)
+make minikube-up           # 首次启动将构建镜像、初始化密钥与管理员账号并部署全套组件
+```
+
+如果启动后才在 `.env` 中填入或修改了 `OPENAI_API_KEY`、`HALON_ADMIN_PASSWORD` 等配置,无需重新编译镜像,只需执行:
+
+```bash
+SKIP_BUILD=1 make minikube-up
+```
+
+也支持按分步手动部署:
+
 ```bash
 make minikube-start
 make minikube-image          # 构建并载入网关/Agent/演示镜像
